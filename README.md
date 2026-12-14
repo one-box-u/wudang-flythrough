@@ -1,6 +1,6 @@
 # 飞跃武当山 · 雨霁金顶
 
-**Wudang Flythrough** · [下载可渲染工程](https://github.com/one-box-u/wudang-flythrough/releases/latest) · [资料来源和使用许可](CREDITS.md) · [文件校验值](SHA256SUMS.txt)
+**Wudang Flythrough** · [下载可渲染工程](https://github.com/one-box-u/wudang-flythrough/releases/latest) · [完整渲染与合成指南](docs/RENDER.md) · [资料来源和使用许可](CREDITS.md) · [文件校验值](SHA256SUMS.txt)
 
 ![破云后从侧面接近武当山金殿](screenshots/summit.jpg)
 
@@ -69,6 +69,8 @@ nvcc -std=c++17 -Ioptix/include -O3 -use_fast_math -arch=sm_${arch} launch.cu -o
 ![天柱峰金顶全景](screenshots/panorama.jpg)
 
 ## 从源码修改工程
+
+参见[从源码重建、切分任务、合并双视角和写入全景标记](docs/RENDER.md)。
 
 - [航线](src/route.py) 与 [山体](src/terrain4.py) 控制地标、米制坐标、相机和净空。[宫观](src/monuments.py)、[南岩和金顶](src/heights.py)、[山岩与细节](src/alpine.py) 负责程序化建模。
 - [场景读取](src/sky_io.py) 从冻结的光追数据载入几何。[Blender 工程生成](src/skyway_blend.py) 和 [回读核对](src/verify_skyway.py) 用于编辑版。
